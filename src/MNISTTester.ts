@@ -1,7 +1,7 @@
 import { Hyperparameters } from "./Hyperparameters.js";
-import { ImageLoader } from "./ImageLoader.js";
-import { Network } from "./Network.js";
-import { Trainer } from "./Trainer.js";
+import { MNISTImageLoader } from "./MNISTImageLoader.js";
+import { MNISTNetwork } from "./MNISTNetwork.js";
+import { MNISTTrainer } from "./MNISTTrainer.js";
 
 /**
  * A 2x2 contingency table for one digit, treating the problem as
@@ -23,10 +23,10 @@ export interface ContingencyTable {
  * test images: images it saw neither during training nor during validation.
  * The results are shown as a confusion matrix.
  */
-export class Tester {
-    private readonly _network: Network;
-    private readonly _trainer: Trainer;
-    private readonly _imageLoader = new ImageLoader();
+export class MNISTTester {
+    private readonly _network: MNISTNetwork;
+    private readonly _trainer: MNISTTrainer;
+    private readonly _imageLoader = new MNISTImageLoader();
     private _confusionMatrix: number[][] | undefined;
 
     /**
@@ -35,8 +35,8 @@ export class Tester {
      * @param hyperparameters Settings for the network, training and data split.
      */
     constructor(readonly hyperparameters: Hyperparameters) {
-        this._network = new Network(hyperparameters);
-        this._trainer = new Trainer(hyperparameters, this._network);
+        this._network = new MNISTNetwork(hyperparameters);
+        this._trainer = new MNISTTrainer(hyperparameters, this._network);
     }
 
     /**
@@ -75,8 +75,8 @@ export class Tester {
 
         // Start with a NUM_CLASSES x NUM_CLASSES matrix of zeros.
         const matrix: number[][] = [];
-        for (let actual = 0; actual < Network.NUM_CLASSES; actual++) {
-            matrix.push(new Array<number>(Network.NUM_CLASSES).fill(0));
+        for (let actual = 0; actual < MNISTNetwork.NUM_CLASSES; actual++) {
+            matrix.push(new Array<number>(MNISTNetwork.NUM_CLASSES).fill(0));
         }
 
         for (const image of testSet) {
@@ -180,7 +180,7 @@ export class Tester {
      * @throws Error if test() has not been called yet.
      */
     printContingencyTables(): void {
-        for (let digit = 0; digit < Network.NUM_CLASSES; digit++) {
+        for (let digit = 0; digit < MNISTNetwork.NUM_CLASSES; digit++) {
             const { truePositives, falsePositives, falseNegatives, trueNegatives } = this.contingencyTable(digit);
 
             console.log(`Contingency table for digit ${digit}`);
@@ -207,7 +207,7 @@ export class Tester {
     }
 
     /** The network being trained and tested. */
-    get network(): Network {
+    get network(): MNISTNetwork {
         return this._network;
     }
 }

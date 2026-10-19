@@ -1,6 +1,6 @@
 import { AdamW } from "./AdamW.js";
 import { Hyperparameters } from "./Hyperparameters.js";
-import { crossEntropyLoss, oneHot } from "./Trainer.js";
+import { crossEntropyLoss, oneHot } from "./Loss.js";
 import { XORNetwork } from "./XORNetwork.js";
 
 /**
@@ -8,7 +8,7 @@ import { XORNetwork } from "./XORNetwork.js";
  *
  * Full-batch training
  * -------------------
- * The digit Trainer splits its data into training, validation and test sets,
+ * The MNISTTrainer splits its data into training, validation and test sets,
  * shuffles it, and processes it in mini-batches. None of that is needed here:
  *
  *   - There are only four examples, and they are every possible input, so

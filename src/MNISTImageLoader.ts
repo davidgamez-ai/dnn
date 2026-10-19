@@ -10,7 +10,7 @@ const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0
  * Loads image files as grayscale pixel values that a neural network can use.
  * Only PNG images are supported.
  */
-export class ImageLoader {
+export class MNISTImageLoader {
     /**
      * Reads an image and returns its pixels as a 2D array indexed [row][column],
      * with each value normalized to the range 0-1 (0 = black, 1 = white).

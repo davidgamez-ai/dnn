@@ -2,18 +2,19 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { AdamW } from "./AdamW.js";
 import DEBUG from "./Debug.js";
-import { ImageLoader } from "./ImageLoader.js";
-import { Network } from "./Network.js";
+import { crossEntropyLoss, oneHot } from "./Loss.js";
+import { MNISTImageLoader } from "./MNISTImageLoader.js";
+import { MNISTNetwork } from "./MNISTNetwork.js";
 import { random, setSeed } from "./Random.js";
 /**
  * Trains a network on the digit images.
  */
-export class Trainer {
+export class MNISTTrainer {
     hyperparameters;
     _hyperparameters;
     _network;
     _optimizer;
-    _imageLoader = new ImageLoader();
+    _imageLoader = new MNISTImageLoader();
     _train = [];
     _validation = [];
     _test = [];
@@ -127,7 +128,7 @@ export class Trainer {
                 batchLossTotal += loss;
                 epochLossTotal += loss;
                 // Step 3: backpropagate the errors from the desired output.
-                this._network.backpropagate(oneHot(image.digit, Network.NUM_CLASSES));
+                this._network.backpropagate(oneHot(image.digit, MNISTNetwork.NUM_CLASSES));
                 if (DEBUG.OUTPUT_ERROR_SIGNAL) {
                     const errors = this._network.outputErrors;
                     console.log(`Error signal (digit ${image.digit}): [${errors.map(e => e.toFixed(4)).join(", ")}]`);
@@ -205,36 +206,6 @@ export class Trainer {
     }
 }
 /**
- * Cross-entropy loss for one example: -log of the probability the network
- * gave to the correct digit. It is 0 when the network is certain and right,
- * and grows without limit as the correct digit's probability approaches 0.
- * A network guessing evenly across 10 digits scores -log(0.1), about 2.30.
- *
- * @param probabilities The network's output, one probability per digit.
- * @param digit The correct digit (the label).
- */
-export function crossEntropyLoss(probabilities, digit) {
-    const probability = probabilities[digit];
-    if (probability === undefined) {
-        throw new RangeError(`Label ${digit} has no matching output; the network has ${probabilities.length} outputs`);
-    }
-    // A probability of exactly 0 would give -log(0) = Infinity, so use a tiny minimum.
-    return -Math.log(Math.max(probability, 1e-12));
-}
-/**
- * Creates a one-hot vector: 1 at the position of the given digit and 0
- * everywhere else, e.g. oneHot(3, 10) is [0, 0, 0, 1, 0, 0, 0, 0, 0, 0].
- * This is the network's desired output for an image of that digit.
- *
- * @param digit The correct digit (the label).
- * @param length The number of classes.
- */
-export function oneHot(digit, length) {
-    const vector = new Array(length).fill(0);
-    vector[digit] = 1;
-    return vector;
-}
-/**
  * Shuffles an array in place into a random order, using the Fisher-Yates
  * algorithm, which makes every order equally likely.
  */
@@ -244,4 +215,4 @@ function shuffle(items) {
         [items[i], items[j]] = [items[j], items[i]];
     }
 }
-//# sourceMappingURL=Trainer.js.map
+//# sourceMappingURL=MNISTTrainer.js.map

@@ -1,16 +1,16 @@
-import { ImageLoader } from "./ImageLoader.js";
-import { Network } from "./Network.js";
-import { Trainer } from "./Trainer.js";
+import { MNISTImageLoader } from "./MNISTImageLoader.js";
+import { MNISTNetwork } from "./MNISTNetwork.js";
+import { MNISTTrainer } from "./MNISTTrainer.js";
 /**
  * Creates a network, trains it, then measures how well it recognises the
  * test images: images it saw neither during training nor during validation.
  * The results are shown as a confusion matrix.
  */
-export class Tester {
+export class MNISTTester {
     hyperparameters;
     _network;
     _trainer;
-    _imageLoader = new ImageLoader();
+    _imageLoader = new MNISTImageLoader();
     _confusionMatrix;
     /**
      * Creates the network and the trainer that will train it.
@@ -19,8 +19,8 @@ export class Tester {
      */
     constructor(hyperparameters) {
         this.hyperparameters = hyperparameters;
-        this._network = new Network(hyperparameters);
-        this._trainer = new Trainer(hyperparameters, this._network);
+        this._network = new MNISTNetwork(hyperparameters);
+        this._trainer = new MNISTTrainer(hyperparameters, this._network);
     }
     /**
      * Loads the data, trains the network, tests it on the test images and
@@ -56,8 +56,8 @@ export class Tester {
         }
         // Start with a NUM_CLASSES x NUM_CLASSES matrix of zeros.
         const matrix = [];
-        for (let actual = 0; actual < Network.NUM_CLASSES; actual++) {
-            matrix.push(new Array(Network.NUM_CLASSES).fill(0));
+        for (let actual = 0; actual < MNISTNetwork.NUM_CLASSES; actual++) {
+            matrix.push(new Array(MNISTNetwork.NUM_CLASSES).fill(0));
         }
         for (const image of testSet) {
             const pixels = this._imageLoader.flatten(this._imageLoader.load(image.fileName));
@@ -156,7 +156,7 @@ export class Tester {
      * @throws Error if test() has not been called yet.
      */
     printContingencyTables() {
-        for (let digit = 0; digit < Network.NUM_CLASSES; digit++) {
+        for (let digit = 0; digit < MNISTNetwork.NUM_CLASSES; digit++) {
             const { truePositives, falsePositives, falseNegatives, trueNegatives } = this.contingencyTable(digit);
             console.log(`Contingency table for digit ${digit}`);
             console.table({
@@ -201,4 +201,4 @@ function indexOfLargest(values) {
     }
     return bestIndex;
 }
-//# sourceMappingURL=Tester.js.map
+//# sourceMappingURL=MNISTTester.js.map

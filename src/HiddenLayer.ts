@@ -69,7 +69,7 @@ export class HiddenLayer {
      * about a quarter of the slope that ReLU does, and He's larger weights
      * would push it into its flat regions, where it learns slowly.
      *
-     * The MNIST pixels are normalized to 0-1 by ImageLoader, which is the input
+     * The MNIST pixels are normalized to 0-1 by MNISTImageLoader, which is the input
      * scale this initialization assumes.
      *
      * There is one bias per neuron, so biases[n] is added to neuron n's weighted

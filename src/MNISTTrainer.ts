@@ -3,8 +3,9 @@ import { join } from "node:path";
 import { AdamW } from "./AdamW.js";
 import DEBUG from "./Debug.js";
 import { Hyperparameters } from "./Hyperparameters.js";
-import { ImageLoader } from "./ImageLoader.js";
-import { Network } from "./Network.js";
+import { crossEntropyLoss, oneHot } from "./Loss.js";
+import { MNISTImageLoader } from "./MNISTImageLoader.js";
+import { MNISTNetwork } from "./MNISTNetwork.js";
 import { random, setSeed } from "./Random.js";
 
 /** An image file paired with the digit it shows. */
@@ -18,11 +19,11 @@ export interface LabelledImage {
 /**
  * Trains a network on the digit images.
  */
-export class Trainer {
+export class MNISTTrainer {
     private readonly _hyperparameters: Hyperparameters;
-    private readonly _network: Network;
+    private readonly _network: MNISTNetwork;
     private readonly _optimizer: AdamW;
-    private readonly _imageLoader = new ImageLoader();
+    private readonly _imageLoader = new MNISTImageLoader();
     private _train: LabelledImage[] = [];
     private _validation: LabelledImage[] = [];
     private _test: LabelledImage[] = [];
@@ -36,7 +37,7 @@ export class Trainer {
      * @param network The network to train. build() is called on it here, which
      * gives it fresh random weights.
      */
-    constructor(readonly hyperparameters: Hyperparameters, network: Network) {
+    constructor(readonly hyperparameters: Hyperparameters, network: MNISTNetwork) {
         this._hyperparameters = hyperparameters;
         this._network = network;
         this._network.build();
@@ -145,7 +146,7 @@ export class Trainer {
                 epochLossTotal += loss;
 
                 // Step 3: backpropagate the errors from the desired output.
-                this._network.backpropagate(oneHot(image.digit, Network.NUM_CLASSES));
+                this._network.backpropagate(oneHot(image.digit, MNISTNetwork.NUM_CLASSES));
                 if (DEBUG.OUTPUT_ERROR_SIGNAL) {
                     const errors = this._network.outputErrors;
                     console.log(`Error signal (digit ${image.digit}): [${errors.map(e => e.toFixed(4)).join(", ")}]`);
@@ -214,7 +215,7 @@ export class Trainer {
     }
 
     /** The network being trained. */
-    get network(): Network {
+    get network(): MNISTNetwork {
         return this._network;
     }
 
@@ -232,38 +233,6 @@ export class Trainer {
     get testSet(): readonly LabelledImage[] {
         return this._test;
     }
-}
-
-/**
- * Cross-entropy loss for one example: -log of the probability the network
- * gave to the correct digit. It is 0 when the network is certain and right,
- * and grows without limit as the correct digit's probability approaches 0.
- * A network guessing evenly across 10 digits scores -log(0.1), about 2.30.
- *
- * @param probabilities The network's output, one probability per digit.
- * @param digit The correct digit (the label).
- */
-export function crossEntropyLoss(probabilities: readonly number[], digit: number): number {
-    const probability = probabilities[digit];
-    if (probability === undefined) {
-        throw new RangeError(`Label ${digit} has no matching output; the network has ${probabilities.length} outputs`);
-    }
-    // A probability of exactly 0 would give -log(0) = Infinity, so use a tiny minimum.
-    return -Math.log(Math.max(probability, 1e-12));
-}
-
-/**
- * Creates a one-hot vector: 1 at the position of the given digit and 0
- * everywhere else, e.g. oneHot(3, 10) is [0, 0, 0, 1, 0, 0, 0, 0, 0, 0].
- * This is the network's desired output for an image of that digit.
- *
- * @param digit The correct digit (the label).
- * @param length The number of classes.
- */
-export function oneHot(digit: number, length: number): number[] {
-    const vector = new Array<number>(length).fill(0);
-    vector[digit] = 1;
-    return vector;
 }
 
 /**

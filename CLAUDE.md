@@ -20,7 +20,8 @@ No test runner or linter is set up yet (`npm test` is the npm placeholder and fa
 - ES modules (`"type": "module"`, `module: NodeNext`): relative imports in `.ts` files must use the `.js` extension, e.g. `import { x } from "./layer.js"`.
 - `strict` plus `noUncheckedIndexedAccess`: indexing an array returns `T | undefined`, which matters for matrix/vector code.
 - `@types/node` is pinned to v22 to match the installed Node.
-- PNG decoding uses `pngjs` (pure JS, no native build); `ImageLoader` only supports PNG.
+- PNG decoding uses `pngjs` (pure JS, no native build); `MNISTImageLoader` only supports PNG.
+- Files and classes used only by the MNIST (digits) network are prefixed `MNIST` (e.g. `MNISTTrainer.ts`), those used only by the XOR network are prefixed `XOR`; shared components (layers, `AdamW`, `Loss`, `Hyperparameters`, etc.) have no prefix.
 
 ## Data
 
