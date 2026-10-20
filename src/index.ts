@@ -9,3 +9,11 @@ const hyperparameters: Hyperparameters = XORTester.defaultHyperparameters();
 
 const xorTester = new XORTester(hyperparameters);
 xorTester.run();
+
+// To run the digits network instead:
+const mnistHyperparameters: Hyperparameters = MNISTTester.defaultHyperparameters();
+
+const mnistTester = new MNISTTester(mnistHyperparameters);
+mnistTester.run();
+
+

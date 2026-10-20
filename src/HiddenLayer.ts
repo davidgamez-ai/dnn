@@ -149,7 +149,7 @@ export class HiddenLayer {
      * can be read through the errors property.
      *
      * @param errorsFromNextLayer One value per neuron, from the next layer's calculatePreviousLayerErrors().
-     * @returns One error per neuron, which can be passed to calculateGradients().
+     * @returns One error per neuron. calculateGradients() uses the stored copy.
      * @throws RangeError if there is not one value per neuron.
      * @throws Error if update() has not been called yet.
      */
@@ -214,7 +214,8 @@ export class HiddenLayer {
     }
 
     /**
-     * Calculates the gradients for the most recent inputs passed to update()
+     * Calculates the gradients for the most recent inputs passed to update(),
+     * using the errors stored by the most recent call to calculateErrors(),
      * and stores them in weightGradients and biasGradients.
      *
      * Each neuron n works out a weighted sum before applying ReLU:
@@ -245,17 +246,13 @@ export class HiddenLayer {
      * average (k = 1). Use false for the first image of each batch and true
      * for the rest.
      *
-     * @param errors One error per neuron, from calculateErrors().
      * @param batchAverage true to average the new gradients with the stored
      * ones; false to replace them.
-     * @throws RangeError if there is not one error per neuron.
-     * @throws Error if update() has not been called yet.
+     * @throws Error if update() or calculateErrors() has not been called yet.
      */
-    calculateGradients(errors: readonly number[], batchAverage: boolean): void {
-        if (errors.length !== this._numNeurons) {
-            throw new RangeError(`Expected ${this._numNeurons} errors (one per neuron), got ${errors.length}`);
-        }
+    calculateGradients(batchAverage: boolean): void {
         const inputs = this.inputs;
+        const errors = this.errors;
 
         // Step 1: weight gradients, one per weight.
         const weightGradients: number[][] = [];

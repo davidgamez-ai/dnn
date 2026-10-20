@@ -93,9 +93,9 @@ export class MNISTNetwork {
      * @throws Error if update() or backpropagate() has not been called yet.
      */
     calculateGradients(batchAverage) {
-        this._outputLayer.calculateGradients(this._outputLayer.errors, batchAverage);
-        this._hiddenLayer2.calculateGradients(this._hiddenLayer2.errors, batchAverage);
-        this._hiddenLayer1.calculateGradients(this._hiddenLayer1.errors, batchAverage);
+        this._outputLayer.calculateGradients(batchAverage);
+        this._hiddenLayer2.calculateGradients(batchAverage);
+        this._hiddenLayer1.calculateGradients(batchAverage);
     }
     /**
      * Takes one optimization step: every layer's weights and biases are

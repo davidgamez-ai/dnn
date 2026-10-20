@@ -199,8 +199,8 @@ export class XORNetwork {
      * @throws Error if update() or backpropagate() has not been called yet.
      */
     calculateGradients(batchAverage: boolean): void {
-        this._outputLayer.calculateGradients(this._outputLayer.errors, batchAverage);
-        this._hiddenLayer.calculateGradients(this._hiddenLayer.errors, batchAverage);
+        this._outputLayer.calculateGradients(batchAverage);
+        this._hiddenLayer.calculateGradients(batchAverage);
 
         if (DEBUG.XOR_GRADIENTS) {
             const count = this._outputLayer.gradientCount;

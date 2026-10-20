@@ -116,8 +116,8 @@ export class OutputLayer {
      *     error[n] = activation[n] - target[n]
      *
      * With softmax activation and cross-entropy loss, this is exactly how much
-     * the loss changes when neuron n's logit changes, so these errors can be
-     * passed straight to calculateGradients().
+     * the loss changes when neuron n's logit changes, so calculateGradients()
+     * can use these errors directly.
      *
      * The correct neuron's error is negative (its activation should go up) and
      * every other error is positive (their activations should go down).
@@ -186,18 +186,19 @@ export class OutputLayer {
         return previousLayerErrors;
     }
     /**
-     * Calculates the gradients for the most recent inputs passed to update()
+     * Calculates the gradients for the most recent inputs passed to update(),
+     * using the errors stored by the most recent call to calculateErrors(),
      * and stores them in weightGradients and biasGradients.
      *
      * Each neuron n works out
      *
      *     logit[n] = sum over i of ( weight[n][i] * input[i] ) + bias[n]
      *
-     * The error signal for neuron n tells us how much the loss changes when
-     * logit[n] changes. Using the chain rule:
+     * The error for neuron n (probability - target) tells us how much the
+     * loss changes when logit[n] changes. Using the chain rule:
      *
-     *     weight gradient[n][i] = errorSignal[n] * input[i]
-     *     bias gradient[n]      = errorSignal[n]
+     *     weight gradient[n][i] = error[n] * input[i]
+     *     bias gradient[n]      = error[n]
      *
      * So a weight changes the loss more when its neuron's error is large and
      * when the input it multiplies is large. If the input is 0, the weight had
@@ -217,32 +218,28 @@ export class OutputLayer {
      * average (k = 1). Use false for the first image of each batch and true
      * for the rest.
      *
-     * @param errorSignals One error signal (probability - target) per neuron.
      * @param batchAverage true to average the new gradients with the stored
      * ones; false to replace them.
-     * @throws RangeError if there is not one error signal per neuron.
-     * @throws Error if update() has not been called yet.
+     * @throws Error if update() or calculateErrors() has not been called yet.
      */
-    calculateGradients(errorSignals, batchAverage) {
-        if (errorSignals.length !== this._numNeurons) {
-            throw new RangeError(`Expected ${this._numNeurons} error signals (one per neuron), got ${errorSignals.length}`);
-        }
+    calculateGradients(batchAverage) {
         const inputs = this.inputs;
+        const errors = this.errors;
         // Step 1: weight gradients, one per weight.
         const weightGradients = [];
         for (let n = 0; n < this._numNeurons; n++) {
             const neuronWeightGradients = [];
             for (let i = 0; i < this._inputSize; i++) {
-                neuronWeightGradients.push(errorSignals[n] * inputs[i]);
+                neuronWeightGradients.push(errors[n] * inputs[i]);
             }
             weightGradients.push(neuronWeightGradients);
         }
         // Step 2: bias gradients, one per neuron. A bias is added directly to
         // the logit (as if its input were always 1), so its gradient is just
-        // the error signal.
+        // the error.
         const biasGradients = [];
         for (let n = 0; n < this._numNeurons; n++) {
-            biasGradients.push(errorSignals[n]);
+            biasGradients.push(errors[n]);
         }
         // Step 3: store the gradients. Replace the stored ones, unless we are
         // averaging and there are stored gradients to average with.
