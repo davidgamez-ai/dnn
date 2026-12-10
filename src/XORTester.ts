@@ -70,8 +70,10 @@ export class XORTester {
     }
 
     /**
-     * Feeds the inputs forward through the network once.
-     * Set DEBUG.XOR_UPDATE to see the activations, logits and probabilities.
+     * Feeds each of the four inputs forward through the network once, then
+     * shows one backpropagation and gradient calculation for the input [1, 1].
+     * Set DEBUG.XOR_UPDATE, XOR_ERROR_SIGNAL and XOR_GRADIENTS to see the
+     * activations, logits, probabilities, error signals and gradients.
      */
     demo(): void {
         //Demonstrate the network in its untrained state.
@@ -81,12 +83,12 @@ export class XORTester {
         this._network.update([1, 1]);
 
         //Demonstrate error back propagation
-        //Pass 0, 0 into the network
+        //Pass 1, 1 into the network
         this._network.update([1, 1]);
 
-        //XOR should give 0 for the input [0,0]
+        //XOR should give 0 for the input [1,1]
         //Output 0 encodes probability of 0 as the output
-        //Output 1 encodes probability of 1 as teh output
+        //Output 1 encodes probability of 1 as the output
         //So correct answer from network is 1,0.
         this.network.backpropagate([1,0]);
 

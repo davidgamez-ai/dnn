@@ -37,4 +37,4 @@ The PNGs and `labels.csv` are derived from `digits.csv.gz`; regenerate them from
 
 Windows, PowerShell. Node v22 and npm 10 are installed. Python is not installed (only the Microsoft Store stubs), so the data files above were produced with PowerShell/.NET (`System.IO.Compression`, `System.Drawing`). The repo lives in OneDrive, so avoid generating very large numbers of files.
 
-`.gitignore` is the Node.js template (covers `node_modules/`, `dist/`, etc.); it does not ignore `data/`.
+`.gitignore` is the Node.js template (covers `node_modules/` etc.); it does not ignore `dist/` or `data/`, and the compiled `dist/` files are committed.

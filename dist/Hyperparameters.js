@@ -9,7 +9,6 @@ export class Hyperparameters {
     _learningRate;
     _epochs;
     _batchSize;
-    _hiddenLayerSizes;
     _dataSplit;
     _randomSeed;
     _beta1;
@@ -20,12 +19,11 @@ export class Hyperparameters {
      * Creates a set of hyperparameters. Any value that is not supplied
      * takes its default.
      */
-    constructor({ learningRate = 0.001, epochs = 50, batchSize = 32, hiddenLayerSizes = [32], dataSplit = { train: 0.7, validation: 0.15, test: 0.15 }, randomSeed = 42, beta1 = 0.9, beta2 = 0.999, epsilon = 1e-8, weightDecay = 0.01, } = {}) {
+    constructor({ learningRate = 0.001, epochs = 50, batchSize = 32, dataSplit = { train: 0.7, validation: 0.15, test: 0.15 }, randomSeed = 42, beta1 = 0.9, beta2 = 0.999, epsilon = 1e-8, weightDecay = 0.01, } = {}) {
         // Assigning through the setters means the constructor and the setters share the same checks.
         this.learningRate = learningRate;
         this.epochs = epochs;
         this.batchSize = batchSize;
-        this.hiddenLayerSizes = hiddenLayerSizes;
         this.dataSplit = dataSplit;
         this.randomSeed = randomSeed;
         this.beta1 = beta1;
@@ -68,23 +66,6 @@ export class Hyperparameters {
             throw new RangeError(`batchSize must be a positive integer, got ${value}`);
         }
         this._batchSize = value;
-    }
-    /**
-     * Number of neurons in each hidden layer, from input side to output side.
-     * Returns a copy, so changing it does not affect these hyperparameters.
-     */
-    get hiddenLayerSizes() {
-        return [...this._hiddenLayerSizes];
-    }
-    /**
-     * Stores a copy, so changing the original array afterwards has no effect.
-     * @throws RangeError if any size is not a positive integer.
-     */
-    set hiddenLayerSizes(value) {
-        if (value.some(size => !Number.isInteger(size) || size < 1)) {
-            throw new RangeError(`hiddenLayerSizes must all be positive integers, got [${value.join(", ")}]`);
-        }
-        this._hiddenLayerSizes = [...value];
     }
     /**
      * How the dataset is divided into training, validation and test sets.

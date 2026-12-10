@@ -22,7 +22,6 @@ export class Hyperparameters {
     private _learningRate!: number;
     private _epochs!: number;
     private _batchSize!: number;
-    private _hiddenLayerSizes!: readonly number[];
     private _dataSplit!: DataSplit;
     private _randomSeed!: number;
     private _beta1!: number;
@@ -38,7 +37,6 @@ export class Hyperparameters {
         learningRate = 0.001,
         epochs = 50,
         batchSize = 32,
-        hiddenLayerSizes = [32],
         dataSplit = { train: 0.7, validation: 0.15, test: 0.15 },
         randomSeed = 42,
         beta1 = 0.9,
@@ -50,7 +48,6 @@ export class Hyperparameters {
         this.learningRate = learningRate;
         this.epochs = epochs;
         this.batchSize = batchSize;
-        this.hiddenLayerSizes = hiddenLayerSizes;
         this.dataSplit = dataSplit;
         this.randomSeed = randomSeed;
         this.beta1 = beta1;
@@ -99,25 +96,6 @@ export class Hyperparameters {
             throw new RangeError(`batchSize must be a positive integer, got ${value}`);
         }
         this._batchSize = value;
-    }
-
-    /**
-     * Number of neurons in each hidden layer, from input side to output side.
-     * Returns a copy, so changing it does not affect these hyperparameters.
-     */
-    get hiddenLayerSizes(): number[] {
-        return [...this._hiddenLayerSizes];
-    }
-
-    /**
-     * Stores a copy, so changing the original array afterwards has no effect.
-     * @throws RangeError if any size is not a positive integer.
-     */
-    set hiddenLayerSizes(value: readonly number[]) {
-        if (value.some(size => !Number.isInteger(size) || size < 1)) {
-            throw new RangeError(`hiddenLayerSizes must all be positive integers, got [${value.join(", ")}]`);
-        }
-        this._hiddenLayerSizes = [...value];
     }
 
     /**
