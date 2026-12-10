@@ -216,4 +216,3 @@ function indexOfLargest(values) {
     }
     return bestIndex;
 }
-//# sourceMappingURL=MNISTTester.js.map

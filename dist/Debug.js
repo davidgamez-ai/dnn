@@ -34,4 +34,3 @@ const DEBUG = {
     XOR_GRADIENTS: true,
 };
 export default DEBUG;
-//# sourceMappingURL=Debug.js.map

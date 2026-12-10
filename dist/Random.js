@@ -35,4 +35,3 @@ export function randomNormal() {
     const u2 = random();
     return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
 }
-//# sourceMappingURL=Random.js.map

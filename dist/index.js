@@ -8,4 +8,3 @@ xorTester.run();
 const mnistHyperparameters = MNISTTester.defaultHyperparameters();
 const mnistTester = new MNISTTester(mnistHyperparameters);
 mnistTester.run();
-//# sourceMappingURL=index.js.map

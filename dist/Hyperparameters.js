@@ -175,4 +175,3 @@ export class Hyperparameters {
         this._weightDecay = value;
     }
 }
-//# sourceMappingURL=Hyperparameters.js.map

@@ -128,4 +128,3 @@ export class MNISTNetwork {
         return this._outputLayer.errors;
     }
 }
-//# sourceMappingURL=MNISTNetwork.js.map

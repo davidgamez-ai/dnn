@@ -95,4 +95,3 @@ export class XORTrainer {
         return this._network;
     }
 }
-//# sourceMappingURL=XORTrainer.js.map

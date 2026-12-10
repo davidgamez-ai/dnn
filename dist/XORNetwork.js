@@ -246,4 +246,3 @@ function formatVector(values) {
 function formatMatrix(rows) {
     return `[${rows.map(formatVector).join(", ")}]`;
 }
-//# sourceMappingURL=XORNetwork.js.map

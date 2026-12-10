@@ -215,4 +215,3 @@ function shuffle(items) {
         [items[i], items[j]] = [items[j], items[i]];
     }
 }
-//# sourceMappingURL=MNISTTrainer.js.map

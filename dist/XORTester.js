@@ -91,4 +91,3 @@ export class XORTester {
         return this._network;
     }
 }
-//# sourceMappingURL=XORTester.js.map

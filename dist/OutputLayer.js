@@ -397,4 +397,3 @@ function softmax(logits) {
     const total = exps.reduce((sum, value) => sum + value, 0);
     return exps.map(value => value / total);
 }
-//# sourceMappingURL=OutputLayer.js.map

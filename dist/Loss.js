@@ -28,4 +28,3 @@ export function oneHot(digit, length) {
     vector[digit] = 1;
     return vector;
 }
-//# sourceMappingURL=Loss.js.map

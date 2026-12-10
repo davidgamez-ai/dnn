@@ -74,4 +74,3 @@ export class MNISTImageLoader {
         return flat;
     }
 }
-//# sourceMappingURL=MNISTImageLoader.js.map
